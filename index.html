@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VELA — Creative Studio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root { --black: #0c0c0b; --white: #f5f4ef; }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body {
+            font-family: 'Syne', sans-serif;
+            background: var(--white);
+            color: var(--black);
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* Hide Unicorn Branding */
+        [data-us-project] ~ div, .unicorn-studio-brand, .us-watermark, [class*="unicorn"] {
+            display: none !important;
+        }
+
+        /* Cursor */
+        .cursor-dot, .cursor-ring {
+            position: fixed; border-radius: 50%; pointer-events: none; z-index: 9999;
+        }
+        .cursor-dot { width: 8px; height: 8px; background: var(--black); transform: translate(-50%, -50%); }
+        .cursor-ring { 
+            width: 40px; height: 40px; 
+            border: 1.5px solid var(--black); 
+            transform: translate(-50%, -50%); 
+            transition: all 0.4s cubic-bezier(0.23,1,0.32,1);
+        }
+        .cursor-ring.hover { width: 90px; height: 90px; border-color: #000; }
+
+        .slider { height: 100vh; overflow: hidden; position: relative; }
+        .slides-container {
+            display: flex;
+            height: 100%;
+            transition: transform 1.2s cubic-bezier(0.32, 0.72, 0, 1);
+        }
+        .slide {
+            min-width: 100%;
+            height: 100%;
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            padding: 0 5%;
+            color: white;
+        }
+        .unicorn-container {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+        }
+        .slide-content {
+            position: relative;
+            z-index: 5;
+            margin-bottom: 12%;
+        }
+        .slide h1, .slide h2 {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(4.5rem, 10vw, 9rem);
+            line-height: 0.92;
+            font-weight: 900;
+        }
+
+        .floating-btn {
+            position: fixed; bottom: 40px; right: 40px; z-index: 1000;
+            background: #000; color: white; padding: 16px 32px;
+            border-radius: 50px; font-size: 0.8rem; font-weight: 600;
+            letter-spacing: 1.5px; cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cursor-dot" id="dot"></div>
+    <div class="cursor-ring" id="ring"></div>
+
+    <div class="slider">
+        <div class="slides-container" id="slidesContainer">
+
+            <div class="slide">
+                <div class="unicorn-container"><div style="width:100%; height:100%;" data-us-project="X8r8MV5Rw1zIvvsd5Um7"></div></div>
+                <div class="slide-content">
+                    <h1>Designing<br>Timeless<br>Identities.</h1>
+                    <p style="font-size:1.2rem; max-width:520px; margin:24px 0 50px;">Making brands that last — through identity, packaging, and experiences that speak.</p>
+                </div>
+            </div>
+
+            <div class="slide">
+                <div class="unicorn-container"><div style="width:100%; height:100%;" data-us-project="On9XGweZczZbMX8KnvhY"></div></div>
+                <div class="slide-content"><h2>Project One</h2></div>
+            </div>
+
+            <div class="slide">
+                <div class="unicorn-container"><div style="width:100%; height:100%;" data-us-project="xmT7ysbvEfSJeMbfj0Dr"></div></div>
+                <div class="slide-content"><h2>Project Two</h2></div>
+            </div>
+
+            <div class="slide">
+                <div class="unicorn-container"><div style="width:100%; height:100%;" data-us-project="KAjYLnILeLGLrdQtNXV5"></div></div>
+                <div class="slide-content"><h2>Project Three</h2></div>
+            </div>
+
+            <div class="slide">
+                <div class="unicorn-container"><div style="width:100%; height:100%;" data-us-project="5VF9B0F96AX0aFH7G9md"></div></div>
+                <div class="slide-content"><h2>Project Four</h2></div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="floating-btn" onclick="showPopup()">
+        AVAILABLE FOR PROJECTS →
+    </div>
+
+    <section style="padding:120px 5%; background:#0c0c0b; color:white; text-align:center;">
+        <h2 style="font-family:'Fraunces',serif; font-size:3rem; margin-bottom:40px;">Get In Touch</h2>
+        <p style="font-size:1.3rem;">
+            Phone: <a href="tel:9469762590" style="color:white;">+91 94697 62590</a><br><br>
+            Email: <a href="mailto:voidbyinam@gmail.com" style="color:white;">voidbyinam@gmail.com</a>
+        </p>
+    </section>
+
+    <footer style="text-align:center; padding:60px; background:#0c0c0b; color:#777;">
+        <p>A Project of <strong>Void By Inam</strong> © 2026</p>
+    </footer>
+
+    <!-- Unicorn Script -->
+    <script type="text/javascript">
+        !function(){var u=window.UnicornStudio;if(u&&u.init){if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",function(){u.init()})}else{u.init()}}else{window.UnicornStudio={isInitialized:!1};var i=document.createElement("script");i.src="https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v2.1.12/dist/unicornStudio.umd.js",i.onload=function(){if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",function(){UnicornStudio.init()})}else{UnicornStudio.init()}},(document.head||document.body).appendChild(i)}}();
+    </script>
+
+    <script>
+        const dot = document.getElementById('dot');
+        const ring = document.getElementById('ring');
+        document.addEventListener('mousemove', e => {
+            dot.style.left = e.clientX + 'px';
+            dot.style.top = e.clientY + 'px';
+            ring.style.left = e.clientX + 'px';
+            ring.style.top = e.clientY + 'px';
+        });
+
+        let current = 0;
+        const container = document.getElementById('slidesContainer');
+        const total = 5;
+
+        function next() {
+            current = (current + 1) % total;
+            container.style.transform = `translateX(-${current * 100}%)`;
+        }
+        setInterval(next, 7000);
+
+        function showPopup() {
+            alert("Phone: +91 94697 62590\nEmail: voidbyinam@gmail.com");
+        }
+    </script>
+</body>
+</html>
